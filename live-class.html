@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Lecture - Virtual Classroom</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & Base Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+        --primary: #3498db;
+        --primary-dark: #2980b9;
+        --primary-light: #5dade2;
+        --secondary: #2ecc71;
+        --secondary-dark: #27ae60;
+        --accent: #f39c12;
+        --accent-light: #f1c40f;
+        --text-dark: #2c3e50;
+        --text-light: #ecf0f1;
+        --bg-light: #f5f7fa;
+        --card-bg: #ffffff;
+        --success: #2ecc71;
+        --warning: #f39c12;
+        --error: #e74c3c;
+        --gray-100: #f8f9fa;
+        --gray-200: #e9ecef;
+        --gray-300: #dee2e6;
+        --gray-400: #ced4da;
+        --gray-500: #adb5bd;
+        --gray-600: #6c757d;
+        --gray-700: #495057;
+        --gray-800: #343a40;
+        --gray-900: #212529;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+        --border-radius: 16px;
+        --border-radius-sm: 12px;
+        --transition: all 0.3s ease;
+    }
+
+    html, body {
+        height: 100%;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        color: var(--text-dark);
+        font-size: 16px;
+        overflow-x: hidden;
+    }
+
+    /* Header Styles */
+    .app-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        text-align: center;
+        padding: 1.2rem 1rem;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+        box-shadow: var(--shadow-md);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-left, .header-right {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .app-icon {
+        font-size: 2.2rem;
+        background: var(--text-light);
+        padding: 0.5rem;
+        border-radius: 50%;
+        box-shadow: var(--shadow-md);
+        color: var(--primary);
+    }
+
+    .app-title {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--text-light);
+    }
+
+    .header-btn {
+        background: rgba(255, 255, 255, 0.2);
+        color: var(--text-light);
+        border: none;
+        padding: 0.6rem 1rem;
+        border-radius: 50px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .header-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Main Content */
+    .main-content {
+        display: flex;
+        flex-direction: column;
+        padding: 1.5rem 1rem;
+        gap: 1.5rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    /* Lecture Container */
+    .lecture-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    @media (min-width: 992px) {
+        .lecture-container {
+            flex-direction: row;
+        }
+    }
+
+    /* Video and Slides Section */
+    .media-section {
+        flex: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .video-container {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        position: relative;
+    }
+
+    .video-placeholder {
+        width: 100%;
+        height: 200px;
+        background: var(--gray-800);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-light);
+    }
+
+    @media (min-width: 768px) {
+        .video-placeholder {
+            height: 300px;
+        }
+    }
+
+    .video-controls {
+        display: flex;
+        justify-content: space-between;
+        padding: 1rem;
+        background: var(--gray-100);
+    }
+
+    .control-btn {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .control-btn:hover {
+        background: var(--primary-dark);
+    }
+
+    .control-btn.secondary {
+        background: var(--gray-300);
+        color: var(--text-dark);
+    }
+
+    .control-btn.secondary:hover {
+        background: var(--gray-400);
+    }
+
+    .slides-container {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        padding: 1rem;
+    }
+
+    .slide-nav {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+    }
+
+    .slide-frame {
+        width: 100%;
+        height: 300px;
+        background: var(--gray-100);
+        border-radius: var(--border-radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .slide-frame img {
+        width: 100%;
+        height: auto;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    /* Sidebar Section */
+    .sidebar-section {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .sidebar-card {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-md);
+    }
+
+    .sidebar-title {
+        font-size: 1.2rem;
+        color: var(--primary-dark);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    /* Participants */
+    .participants-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    .participant {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 0.5rem;
+        border-radius: var(--border-radius-sm);
+        transition: var(--transition);
+    }
+
+    .participant:hover {
+        background: var(--gray-100);
+    }
+
+    .participant-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+    }
+
+    .participant-name {
+        flex: 1;
+        font-size: 0.9rem;
+    }
+
+    .participant-status {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--success);
+    }
+
+    /* Chat */
+    .chat-messages {
+        height: 250px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        margin-bottom: 1rem;
+        padding: 0.5rem;
+        background: var(--gray-100);
+        border-radius: var(--border-radius-sm);
+    }
+
+    .message {
+        padding: 0.8rem;
+        border-radius: var(--border-radius-sm);
+        max-width: 80%;
+        font-size: 0.9rem;
+    }
+
+    .message.incoming {
+        background: var(--primary-light);
+        color: white;
+        align-self: flex-start;
+    }
+
+    .message.outgoing {
+        background: var(--gray-300);
+        align-self: flex-end;
+    }
+
+    .chat-input {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .chat-input input {
+        flex: 1;
+        padding: 0.8rem;
+        border: 1px solid var(--gray-300);
+        border-radius: 50px;
+        outline: none;
+    }
+
+    .chat-input button {
+        background: var(--primary);
+        color: white;
+        border: none;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .chat-input button:hover {
+        background: var(--primary-dark);
+    }
+
+    /* Bandwidth Indicator */
+    .bandwidth-indicator {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: var(--gray-100);
+        border-radius: 50px;
+        margin-top: 1rem;
+    }
+
+    .bandwidth-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--success);
+    }
+
+    .bandwidth-dot.fair {
+        background: var(--warning);
+    }
+
+    .bandwidth-dot.poor {
+        background: var(--error);
+    }
+
+    /* Stats Panel */
+    .stats-panel {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 1rem;
+        padding: 1rem;
+        background: var(--gray-100);
+        border-radius: var(--border-radius-sm);
+        font-size: 0.8rem;
+    }
+
+    .stat-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .stat-value {
+        font-weight: bold;
+        color: var(--primary);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-around;
+        padding: 0.9rem 0;
+        background: var(--card-bg);
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        z-index: 100;
+    }
+
+    .nav-item {
+        text-decoration: none;
+        color: var(--gray-600);
+        font-size: 0.75rem;
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.4rem 0.8rem;
+        border-radius: var(--border-radius-sm);
+    }
+
+    .nav-item i {
+        font-size: 1.4rem;
+    }
+
+    .nav-item.active {
+        color: var(--primary);
+        background-color: rgba(52, 152, 219, 0.1);
+    }
+
+    .nav-item.active i {
+        color: var(--primary);
+    }
+
+    .nav-item:hover {
+        transform: translateY(-3px);
+        color: var(--primary);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .app-header {
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 1rem;
+        }
+        
+        .header-left, .header-right {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    /* Animations */
+    @keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.5; }
+        100% { opacity: 1; }
+    }
+
+    .connecting {
+        animation: pulse 1.5s infinite;
+    }
+    
+    /* Poll Modal */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        transition: var(--transition);
+    }
+    
+    .modal-overlay.active {
+        opacity: 1;
+        pointer-events: all;
+    }
+    
+    .modal {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: var(--shadow-lg);
+        transform: translateY(20px);
+        transition: var(--transition);
+    }
+    
+    .modal-overlay.active .modal {
+        transform: translateY(0);
+    }
+    
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+    
+    .modal-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--gray-600);
+    }
+    
+    .poll-options {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        margin: 1rem 0;
+    }
+    
+    .poll-option {
+        padding: 0.8rem;
+        border: 1px solid var(--gray-300);
+        border-radius: var(--border-radius-sm);
+        cursor: pointer;
+        transition: var(--transition);
+    }
+    
+    .poll-option:hover {
+        background: var(--gray-100);
+    }
+    
+    .poll-option.selected {
+        background: var(--primary-light);
+        color: white;
+        border-color: var(--primary);
+    }
+    
+    /* Notification */
+    .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: var(--card-bg);
+        padding: 1rem;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow-md);
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        transform: translateX(100%);
+        opacity: 0;
+        transition: var(--transition);
+        z-index: 1000;
+    }
+    
+    .notification.show {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    
+    .notification-success {
+        border-left: 4px solid var(--success);
+    }
+    
+    .notification-error {
+        border-left: 4px solid var(--error);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <i class="fas fa-graduation-cap app-icon"></i>
+      <h1 class="app-title">Live Lecture</h1>
+    </div>
+    <div class="header-right">
+      <button class="header-btn" id="notifications-btn">
+        <i class="fas fa-bell"></i>
+        <span>Notifications</span>
+      </button>
+      <button class="header-btn">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="lecture-container">
+      <!-- Media Section -->
+      <section class="media-section">
+        <!-- Video Container -->
+        <div class="video-container">
+          <div class="video-placeholder" id="video-feed">
+            <div class="video-content">
+              <i class="fas fa-video fa-3x" style="margin-bottom: 1rem;"></i>
+              <p>Professor's Camera (Optional)</p>
+              <p class="connecting" style="margin-top: 0.5rem; color: var(--accent);">
+                <i class="fas fa-sync-alt"></i> Low bandwidth mode: 240p
+              </p>
+            </div>
+          </div>
+          <div class="video-controls">
+            <button class="control-btn" id="mute-btn">
+              <i class="fas fa-microphone"></i>
+              <span>Mute</span>
+            </button>
+            <button class="control-btn secondary" id="video-toggle">
+              <i class="fas fa-video"></i>
+              <span>Stop Video</span>
+            </button>
+            <button class="control-btn" style="background: var(--accent);" id="share-screen">
+              <i class="fas fa-share-alt"></i>
+              <span>Share Screen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Slides Container -->
+        <div class="slides-container">
+          <div class="slide-nav">
+            <h3>Lecture Slides</h3>
+            <div>
+              <button class="control-btn secondary" id="prev-slide">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button class="control-btn secondary" id="next-slide">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+          <div class="slide-frame">
+            <img id="current-slide" src="https://placehold.co/800x450/3498db/white?text=Slide+1+of+5" alt="Lecture slide">
+          </div>
+          <p id="slide-info" style="text-align: center; margin-top: 0.5rem; font-size: 0.9rem;">
+            Slide 1 of 5 (98KB transferred - optimized for low bandwidth)
+          </p>
+          
+          <!-- Bandwidth Indicator -->
+          <div class="bandwidth-indicator">
+            <div class="bandwidth-dot" id="connection-dot"></div>
+            <span id="connection-text">Connection: Stable (Audio: 18kbps, Slides: 42KB total)</span>
+          </div>
+          
+          <!-- Stats Panel -->
+          <div class="stats-panel">
+            <div class="stat-item">
+              <div class="stat-value" id="audio-stat">18 kbps</div>
+              <div class="stat-label">Audio</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="slides-stat">42 KB</div>
+              <div class="stat-label">Slides</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="latency-stat">56 ms</div>
+              <div class="stat-label">Latency</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sidebar Section -->
+      <section class="sidebar-section">
+        <!-- Participants Card -->
+        <div class="sidebar-card">
+          <h3 class="sidebar-title">
+            <i class="fas fa-users"></i>
+            Participants (<span id="participant-count">24</span>)
+          </h3>
+          <div class="participants-list" id="participants-list">
+            <div class="participant">
+              <div class="participant-avatar">P</div>
+              <div class="participant-name">Professor Sharma</div>
+              <div class="participant-status"></div>
+            </div>
+            <div class="participant">
+              <div class="participant-avatar">A</div>
+              <div class="participant-name">Amit Kumar</div>
+              <div class="participant-status"></div>
+            </div>
+            <div class="participant">
+              <div class="participant-avatar">P</div>
+              <div class="participant-name">Priya Singh</div>
+              <div class="participant-status"></div>
+            </div>
+            <div class="participant">
+              <div class="participant-avatar">R</div>
+              <div class="participant-name">Rahul Verma</div>
+              <div class="participant-status"></div>
+            </div>
+            <div class="participant">
+              <div class="participant-avatar">S</div>
+              <div class="participant-name">Sneha Patel</div>
+              <div class="participant-status"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Card -->
+        <div class="sidebar-card">
+          <h3 class="sidebar-title">
+            <i class="fas fa-comments"></i>
+            Discussion
+          </h3>
+          <div class="chat-messages" id="chat-messages">
+            <div class="message incoming">
+              <strong>Professor:</strong> Welcome everyone! Today we'll cover AI fundamentals.
+            </div>
+            <div class="message outgoing">
+              <strong>You:</strong> Good morning, Professor!
+            </div>
+            <div class="message incoming">
+              <strong>Amit Kumar:</strong> Should we take notes?
+            </div>
+            <div class="message incoming">
+              <strong>Professor:</strong> Yes, but I'll share the slides after class.
+            </div>
+            <div class="message incoming">
+              <strong>Priya Singh:</strong> My connection is weak but audio is clear.
+            </div>
+          </div>
+          <div class="chat-input">
+            <input type="text" id="chat-input" placeholder="Type your message...">
+            <button id="send-message">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Actions Card -->
+        <div class="sidebar-card">
+          <h3 class="sidebar-title">
+            <i class="fas fa-rocket"></i>
+            Lecture Tools
+          </h3>
+          <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+            <button class="control-btn" id="ask-question" style="width: 100%; justify-content: center;">
+              <i class="fas fa-question-circle"></i>
+              Ask a Question
+            </button>
+            <button class="control-btn secondary" id="take-poll" style="width: 100%; justify-content: center;">
+              <i class="fas fa-poll"></i>
+              Take Poll
+            </button>
+            <button class="control-btn secondary" id="download-slides" style="width: 100%; justify-content: center;">
+              <i class="fas fa-download"></i>
+              Download Slides
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Poll Modal -->
+  <div class="modal-overlay" id="poll-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Class Poll</h3>
+        <button class="modal-close" id="close-poll">&times;</button>
+      </div>
+      <p>How well do you understand today's topic?</p>
+      <div class="poll-options">
+        <div class="poll-option" data-value="5">Very well</div>
+        <div class="poll-option" data-value="4">Well</div>
+        <div class="poll-option" data-value="3">Somewhat</div>
+        <div class="poll-option" data-value="2">A little</div>
+        <div class="poll-option" data-value="1">Not at all</div>
+      </div>
+      <button class="control-btn" id="submit-poll" style="width: 100%;">Submit Response</button>
+    </div>
+  </div>
+
+  <!-- Notification -->
+  <div class="notification" id="notification">
+    <i class="fas fa-check-circle" style="color: var(--success);"></i>
+    <div id="notification-text">Your message has been sent</div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="student-dashboard.html" class="nav-item">
+      <i class="fas fa-home"></i>
+      <span>Home</span>
+    </a>
+    <a href="courses.html" class="nav-item">
+      <i class="fas fa-book"></i>
+      <span>Courses</span>
+    </a>
+    <a href="live-lecture.html" class="nav-item active">
+      <i class="fas fa-broadcast-tower"></i>
+      <span>Live</span>
+    </a>
+   <a href="index.html" class="nav-item">
+      <i class="fas fa-sign-in-alt"></i>
+      <span>Log out</span>
+    </a>
+    <a href="profile.html" class="nav-item">
+      <i class="fas fa-user"></i>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script>
+    // DOM Elements
+    const muteBtn = document.getElementById('mute-btn');
+    const videoToggle = document.getElementById('video-toggle');
+    const shareScreenBtn = document.getElementById('share-screen');
+    const prevSlideBtn = document.getElementById('prev-slide');
+    const nextSlideBtn = document.getElementById('next-slide');
+    const currentSlide = document.getElementById('current-slide');
+    const slideInfo = document.getElementById('slide-info');
+    const chatInput = document.getElementById('chat-input');
+    const sendMessageBtn = document.getElementById('send-message');
+    const chatMessages = document.getElementById('chat-messages');
+    const askQuestionBtn = document.getElementById('ask-question');
+    const takePollBtn = document.getElementById('take-poll');
+    const downloadSlidesBtn = document.getElementById('download-slides');
+    const pollModal = document.getElementById('poll-modal');
+    const closePollBtn = document.getElementById('close-poll');
+    const pollOptions = document.querySelectorAll('.poll-option');
+    const submitPollBtn = document.getElementById('submit-poll');
+    const connectionDot = document.getElementById('connection-dot');
+    const connectionText = document.getElementById('connection-text');
+    const audioStat = document.getElementById('audio-stat');
+    const slidesStat = document.getElementById('slides-stat');
+    const latencyStat = document.getElementById('latency-stat');
+    const notification = document.getElementById('notification');
+    const notificationText = document.getElementById('notification-text');
+    const participantsList = document.getElementById('participants-list');
+    const participantCount = document.getElementById('participant-count');
+    const notificationsBtn = document.getElementById('notifications-btn');
+
+    // State variables
+    let isMuted = false;
+    let isVideoOn = true;
+    let currentSlideIndex = 1;
+    const totalSlides = 5;
+    let selectedPollOption = null;
+    let participants = 24;
+
+    // Slide images (in a real app, these would come from a server)
+    const slideImages = [
+      "https://placehold.co/800x450/3498db/white?text=Slide+1+of+5",
+      "https://placehold.co/800x450/2ecc71/white?text=Slide+2+of+5",
+      "https://placehold.co/800x450/e74c3c/white?text=Slide+3+of+5",
+      "https://placehold.co/800x450/f39c12/white?text=Slide+4+of+5",
+      "https://placehold.co/800x450/9b59b6/white?text=Slide+5+of+5"
+    ];
+
+    // Initialize the app
+    function init() {
+      // Set up event listeners
+      setupEventListeners();
+      
+      // Simulate connection changes
+      simulateConnectionChanges();
+      
+      // Simulate incoming messages
+      simulateIncomingMessages();
+      
+      // Show welcome notification
+      showNotification('Welcome to the live lecture!', 'success');
+    }
+
+    // Set up all event listeners
+    function setupEventListeners() {
+      // Mute button
+      muteBtn.addEventListener('click', toggleMute);
+      
+      // Video toggle
+      videoToggle.addEventListener('click', toggleVideo);
+      
+      // Share screen
+      shareScreenBtn.addEventListener('click', shareScreen);
+      
+      // Slide navigation
+      prevSlideBtn.addEventListener('click', showPreviousSlide);
+      nextSlideBtn.addEventListener('click', showNextSlide);
+      
+      // Chat functionality
+      sendMessageBtn.addEventListener('click', sendChatMessage);
+      chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendChatMessage();
+      });
+      
+      // Ask question
+      askQuestionBtn.addEventListener('click', askQuestion);
+      
+      // Poll functionality
+      takePollBtn.addEventListener('click', openPoll);
+      closePollBtn.addEventListener('click', closePoll);
+      pollOptions.forEach(option => {
+        option.addEventListener('click', selectPollOption);
+      });
+      submitPollBtn.addEventListener('click', submitPoll);
+      
+      // Download slides
+      downloadSlidesBtn.addEventListener('click', downloadSlides);
+      
+      // Notifications button
+      notificationsBtn.addEventListener('click', showRandomNotification);
+    }
+
+    // Toggle audio mute
+    function toggleMute() {
+      isMuted = !isMuted;
+      muteBtn.innerHTML = isMuted ? 
+        '<i class="fas fa-microphone-slash"></i><span>Unmute</span>' : 
+        '<i class="fas fa-microphone"></i><span>Mute</span>';
+      showNotification(isMuted ? 'Microphone muted' : 'Microphone unmuted', 'success');
+    }
+
+    // Toggle video
+    function toggleVideo() {
+      isVideoOn = !isVideoOn;
+      const videoFeed = document.getElementById('video-feed');
+      
+      if (isVideoOn) {
+        videoFeed.style.display = 'flex';
+        videoToggle.innerHTML = '<i class="fas fa-video"></i><span>Stop Video</span>';
+      } else {
+        videoFeed.style.display = 'none';
+        videoToggle.innerHTML = '<i class="fas fa-video-slash"></i><span>Start Video</span>';
+      }
+    }
+
+    // Share screen (simulated)
+    function shareScreen() {
+      showNotification('Screen sharing started', 'success');
+      // In a real app, this would use the Screen Capture API
+    }
+
+    // Show previous slide
+    function showPreviousSlide() {
+      if (currentSlideIndex > 1) {
+        currentSlideIndex--;
+        updateSlide();
+      }
+    }
+
+    // Show next slide
+    function showNextSlide() {
+      if (currentSlideIndex < totalSlides) {
+        currentSlideIndex++;
+        updateSlide();
+      }
+    }
+
+    // Update slide display
+    function updateSlide() {
+      currentSlide.src = slideImages[currentSlideIndex - 1];
+      slideInfo.textContent = `Slide ${currentSlideIndex} of ${totalSlides} (${98 + currentSlideIndex * 2}KB transferred - optimized for low bandwidth)`;
+    }
+
+    // Send chat message
+    function sendChatMessage() {
+      const message = chatInput.value.trim();
+      if (message) {
+        const messageElement = document.createElement('div');
+        messageElement.classList.add('message', 'outgoing');
+        messageElement.innerHTML = `<strong>You:</strong> ${message}`;
+        chatMessages.appendChild(messageElement);
+        chatInput.value = '';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        
+        // Simulate response after a delay
+        setTimeout(() => {
+          simulateResponse(message);
+        }, 1000 + Math.random() * 2000);
+      }
+    }
+
+    // Simulate response to message
+    function simulateResponse(message) {
+      // Simple response logic based on message content
+      let response = '';
+      let sender = 'Professor';
+      
+      if (message.toLowerCase().includes('question')) {
+        response = 'Please hold your questions until the Q&A session.';
+      } else if (message.toLowerCase().includes('break')) {
+        response = 'We\'ll take a break in about 15 minutes.';
+      } else if (Math.random() > 0.5) {
+        response = 'That\'s a good point. Thanks for sharing!';
+        sender = Math.random() > 0.5 ? 'Amit Kumar' : 'Priya Singh';
+      } else {
+        // No response for some messages
+        return;
+      }
+      
+      const messageElement = document.createElement('div');
+      messageElement.classList.add('message', 'incoming');
+      messageElement.innerHTML = `<strong>${sender}:</strong> ${response}`;
+      chatMessages.appendChild(messageElement);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Ask a question
+    function askQuestion() {
+      const question = prompt('What is your question?');
+      if (question) {
+        showNotification('Your question has been submitted', 'success');
+        // In a real app, this would send the question to the server
+      }
+    }
+
+    // Open poll modal
+    function openPoll() {
+      pollModal.classList.add('active');
+      selectedPollOption = null;
+      pollOptions.forEach(option => option.classList.remove('selected'));
+    }
+
+    // Close poll modal
+    function closePoll() {
+      pollModal.classList.remove('active');
+    }
+
+    // Select poll option
+    function selectPollOption(e) {
+      pollOptions.forEach(option => option.classList.remove('selected'));
+      e.target.classList.add('selected');
+      selectedPollOption = e.target.dataset.value;
+    }
+
+    // Submit poll response
+    function submitPoll() {
+      if (selectedPollOption) {
+        showNotification('Poll response submitted. Thank you!', 'success');
+        closePoll();
+      } else {
+        showNotification('Please select an option first', 'error');
+      }
+    }
+
+    // Download slides (simulated)
+    function downloadSlides() {
+      showNotification('Slides download started', 'success');
+      // In a real app, this would trigger a file download
+    }
+
+    // Show notification
+    function showNotification(message, type) {
+      notificationText.textContent = message;
+      notification.className = 'notification';
+      notification.classList.add('show');
+      if (type === 'error') {
+        notification.classList.add('notification-error');
+        notification.querySelector('i').className = 'fas fa-exclamation-circle';
+        notification.querySelector('i').style.color = 'var(--error)';
+      } else {
+        notification.classList.add('notification-success');
+        notification.querySelector('i').className = 'fas fa-check-circle';
+        notification.querySelector('i').style.color = 'var(--success)';
+      }
+      
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+
+    // Show random notification
+    function showRandomNotification() {
+      const messages = [
+        'No new notifications',
+        'Assignment 3 due tomorrow',
+        'Office hours canceled today',
+        'New reading material available',
+        'Your question was answered by the professor'
+      ];
+      showNotification(messages[Math.floor(Math.random() * messages.length)], 'success');
+    }
+
+    // Simulate connection changes
+    function simulateConnectionChanges() {
+      setInterval(() => {
+        // Randomly change connection status for simulation
+        const status = Math.random();
+        
+        if (status < 0.7) {
+          // Good connection
+          connectionDot.style.background = 'var(--success)';
+          connectionDot.classList.remove('fair', 'poor');
+          connectionText.textContent = 'Connection: Stable (Audio: 18kbps, Slides: 42KB total)';
+          audioStat.textContent = '18 kbps';
+          slidesStat.textContent = '42 KB';
+          latencyStat.textContent = '56 ms';
+        } else if (status < 0.9) {
+          // Fair connection
+          connectionDot.style.background = 'var(--warning)
+
+        // Simulated connection between teacher and student
+function simulateTeacherStudentConnection() {
+  // Listen for messages (in a real app, this would be via WebSockets)
+  window.addEventListener('message', (event) => {
+    if (event.data.type === 'SLIDE_CHANGE') {
+      currentSlideIndex = event.data.slideIndex;
+      updateSlide();
+    }
+    
+    if (event.data.type === 'POLL_START') {
+      // Handle poll start
+    }
+  });
+  
+  // In teacher dashboard, broadcast slide changes
+  function broadcastSlideChange() {
+    window.postMessage({
+      type: 'SLIDE_CHANGE',
+      slideIndex: currentSlideIndex
+    }, '*');
+  }
+  
+  // Call broadcastSlideChange when teacher changes slides
+}

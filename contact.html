@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Classroom - Contact Us</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reuse the same CSS from dashboard */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+        --primary: #3498db;
+        --primary-dark: #2980b9;
+        --primary-light: #5dade2;
+        --secondary: #2ecc71;
+        --secondary-dark: #27ae60;
+        --accent: #f39c12;
+        --accent-light: #f1c40f;
+        --text-dark: #2c3e50;
+        --text-light: #ecf0f1;
+        --bg-light: #f5f7fa;
+        --card-bg: #ffffff;
+        --success: #2ecc71;
+        --warning: #f39c12;
+        --error: #e74c3c;
+        --gray-100: #f8f9fa;
+        --gray-200: #e9ecef;
+        --gray-300: #dee2e6;
+        --gray-400: #ced4da;
+        --gray-500: #adb5bd;
+        --gray-600: #6c757d;
+        --gray-700: #495057;
+        --gray-800: #343a40;
+        --gray-900: #212529;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+        --border-radius: 16px;
+        --border-radius-sm: 12px;
+        --transition: all 0.3s ease;
+    }
+
+    html, body {
+        height: 100%;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        color: var(--text-dark);
+        font-size: 16px;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 80px; /* Space for bottom nav */
+    }
+
+    /* Header Styles */
+    .app-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        text-align: center;
+        padding: 1.2rem 1rem;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+        box-shadow: var(--shadow-md);
+        flex-shrink: 0;
+    }
+
+    .app-header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        position: relative;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .app-icon {
+        font-size: 2.2rem;
+        background: var(--text-light);
+        padding: 0.5rem;
+        border-radius: 50%;
+        box-shadow: var(--shadow-md);
+        color: var(--primary);
+    }
+
+    .app-title {
+        font-size: 1.8rem;
+        font-weight: 800;
+        background: linear-gradient(90deg, var(--accent-light) 0%, var(--accent) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-light);
+        font-weight: 500;
+    }
+
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--text-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-size: 1.2rem;
+    }
+
+    .tagline {
+        font-size: 0.9rem;
+        color: var(--text-light);
+        margin-top: 0.3rem;
+        font-weight: 300;
+        opacity: 0.9;
+        text-align: center;
+        width: 100%;
+    }
+
+    /* Main Content */
+    .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 1.5rem 1rem;
+        gap: 1.5rem;
+    }
+
+    /* Contact Header */
+    .contact-header {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        padding: 2rem 1.5rem;
+        box-shadow: var(--shadow-md);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--secondary), var(--accent));
+    }
+
+    .contact-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2.5rem;
+        box-shadow: var(--shadow-md);
+    }
+
+    .contact-title {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        margin-bottom: 0.8rem;
+    }
+
+    .contact-description {
+        color: var(--gray-600);
+        margin-bottom: 1rem;
+        line-height: 1.6;
+    }
+
+    /* Contact Information */
+    .contact-info {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-md);
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+        color: var(--primary-dark);
+        font-weight: 700;
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding-left: 0.5rem;
+    }
+
+    .section-title i {
+        color: var(--accent);
+        font-size: 1.6rem;
+    }
+
+    .info-item {
+        display: flex;
+        margin-bottom: 1.2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--gray-200);
+    }
+
+    .info-item:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .info-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--primary-light);
+        color: white;
+        margin-right: 1rem;
+        flex-shrink: 0;
+    }
+
+    .info-content {
+        flex: 1;
+    }
+
+    .info-label {
+        font-size: 0.8rem;
+        color: var(--gray-600);
+        margin-bottom: 0.3rem;
+    }
+
+    .info-value {
+        font-size: 1rem;
+        color: var(--text-dark);
+        font-weight: 500;
+    }
+
+    /* Contact Form */
+    .contact-form {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-md);
+    }
+
+    .form-group {
+        margin-bottom: 1.2rem;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: var(--text-dark);
+    }
+
+    .form-input, .form-textarea {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 1px solid var(--gray-300);
+        border-radius: var(--border-radius-sm);
+        font-size: 1rem;
+        transition: var(--transition);
+    }
+
+    .form-input:focus, .form-textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+
+    .form-textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .submit-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.8rem 1.8rem;
+        background: var(--secondary);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: 0 4px 12px rgba(46, 204, 113, 0.35);
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(46, 204, 113, 0.5);
+        background: var(--secondary-dark);
+    }
+
+    /* FAQ Section */
+    .faq-section {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-md);
+    }
+
+    .faq-item {
+        margin-bottom: 1rem;
+        border-bottom: 1px solid var(--gray-200);
+        padding-bottom: 1rem;
+    }
+
+    .faq-item:last-child {
+        margin-bottom: 0;
+        border-bottom: none;
+    }
+
+    .faq-question {
+        font-weight: 600;
+        color: var(--primary-dark);
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .faq-question i {
+        color: var(--accent);
+    }
+
+    .faq-answer {
+        color: var(--gray-700);
+        line-height: 1.6;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-around;
+        padding: 0.9rem 0;
+        background: var(--card-bg);
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        z-index: 100;
+    }
+
+    .nav-item {
+        text-decoration: none;
+        color: var(--gray-600);
+        font-size: 0.75rem;
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.4rem 0.8rem;
+        border-radius: var(--border-radius-sm);
+    }
+
+    .nav-item i {
+        font-size: 1.4rem;
+    }
+
+    .nav-item.active {
+        color: var(--primary);
+        background-color: rgba(52, 152, 219, 0.1);
+    }
+
+    .nav-item.active i {
+        color: var(--primary);
+    }
+
+    .nav-item:hover {
+        transform: translateY(-3px);
+        color: var(--primary);
+    }
+
+    /* Responsive Design */
+    @media (min-width: 480px) {
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .main-content {
+            padding: 2rem 1.5rem;
+        }
+        
+        .contact-title {
+            font-size: 1.8rem;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .contact-info {
+            grid-column: 1;
+        }
+        
+        .contact-form {
+            grid-column: 2;
+        }
+        
+        .faq-section {
+            grid-column: 1 / span 2;
+        }
+    }
+
+    /* Animation for subtle effects */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .contact-header, .contact-info, .contact-form, .faq-section {
+        animation: fadeIn 0.5s ease-out;
+    }
+
+    /* Ripple effect for buttons */
+    .ripple {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .ripple:after {
+        content: "";
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+        background-repeat: no-repeat;
+        background-position: 50%;
+        transform: scale(10, 10);
+        opacity: 0;
+        transition: transform .5s, opacity 1s;
+    }
+
+    .ripple:active:after {
+        transform: scale(0, 0);
+        opacity: .3;
+        transition: 0s;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="app-header-content">
+      <div class="header-left">
+        <i class="fas fa-graduation-cap app-icon"></i>
+        <h1 class="app-title">VirtualClassroom</h1>
+      </div>
+      <div class="user-profile">
+        <div class="user-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <span>Rahul Sharma</span>
+      </div>
+    </div>
+    <p class="tagline">Contact & Support</p>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Contact Header -->
+    <section class="contact-header">
+      <div class="contact-icon">
+        <i class="fas fa-headset"></i>
+      </div>
+      <h2 class="contact-title">Get In Touch With Us</h2>
+      <p class="contact-description">Have questions or need assistance? Our support team is here to help you with any issues or inquiries you might have about our virtual classroom platform.</p>
+    </section>
+
+    <div class="contact-container">
+      <!-- Contact Information -->
+      <section class="contact-info">
+        <h3 class="section-title"><i class="fas fa-info-circle"></i> Contact Information</h3>
+        
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="info-content">
+              <div class="info-label">Address</div>
+              <div class="info-value">123 Education Street, Learning City, 560001</div>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="info-content">
+              <div class="info-label">Phone Number</div>
+              <div class="info-value">+91 80 1234 5678</div>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="info-content">
+              <div class="info-label">Email Address</div>
+              <div class="info-value">support@virtualclassroom.com</div>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="info-content">
+              <div class="info-label">Working Hours</div>
+              <div class="info-value">Mon - Fri: 9:00 AM - 6:00 PM</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Form -->
+      <section class="contact-form">
+        <h3 class="section-title"><i class="fas fa-envelope"></i> Send us a Message</h3>
+        
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name" class="form-label">Your Name</label>
+            <input type="text" id="name" class="form-input" placeholder="Enter your name" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="subject" class="form-label">Subject</label>
+            <input type="text" id="subject" class="form-input" placeholder="What is this regarding?" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="message" class="form-label">Message</label>
+            <textarea id="message" class="form-textarea" placeholder="Type your message here..." required></textarea>
+          </div>
+          
+          <button type="submit" class="submit-btn ripple">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section">
+        <h3 class="section-title"><i class="fas fa-question-circle"></i> Frequently Asked Questions</h3>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <i class="fas fa-question"></i> How do I reset my password?
+          </div>
+          <div class="faq-answer">
+            You can reset your password by going to your profile settings and selecting "Change Password". If you've forgotten your password, click on "Forgot Password" on the login page.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <i class="fas fa-question"></i> How can I join a live class?
+          </div>
+          <div class="faq-answer">
+            Navigate to the "Live Classes" section in the app, find the class you want to join, and click the "Join" button 5-10 minutes before the scheduled start time.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <i class="fas fa-question"></i> Where can I find my course materials?
+          </div>
+          <div class="faq-answer">
+            All course materials are available in the "Courses" section. Select your course and navigate to the "Materials" tab to access lecture notes, assignments, and other resources.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <i class="fas fa-question"></i> What should I do if I'm having technical issues?
+          </div>
+          <div class="faq-answer">
+            First, try refreshing the page or restarting the app. If the issue persists, contact our support team using the form above, and we'll assist you as soon as possible.
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="student-dashboard.html" class="nav-item">
+      <i class="fas fa-home"></i>
+      <span>Dashboard</span>
+    </a>
+    <a href="courses.html" class="nav-item">
+      <i class="fas fa-book"></i>
+      <span>Courses</span>
+    </a>
+    <a href="live-class.html" class="nav-item">
+      <i class="fas fa-chalkboard-teacher"></i>
+      <span>Live Classes</span>
+    </a>
+     <a href="downloads.html" class="nav-item">
+      <i class="fas fa-download"></i>
+      <span>Downloads</span>
+    </a>
+    <a href="profile.html" class="nav-item">
+      <i class="fas fa-user"></i>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script>
+    // Simple ripple effect implementation
+    document.querySelectorAll('.ripple').forEach(button => {
+        button.addEventListener('click', function(e) {
+            let x = e.clientX - e.target.getBoundingClientRect().left;
+            let y = e.clientY - e.target.getBoundingClientRect().top;
+            
+            let ripples = document.createElement('span');
+            ripples.style.left = x + 'px';
+            ripples.style.top = y + 'px';
+            this.appendChild(ripples);
+            
+            setTimeout(() => {
+                ripples.remove();
+            }, 600);
+        });
+    });
+
+    // Bottom nav active state
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', function() {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Form submission handling
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form values
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value;
+        
+        // In a real application, you would send this data to a server
+        console.log('Form submitted:', { name, email, subject, message });
+        
+        // Show success message
+        alert('Thank you for your message! We will get back to you soon.');
+        
+        // Reset form
+        this.reset();
+    });
+  </script>
+</body>
+</html>

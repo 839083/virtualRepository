@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Lectures - Virtual Classroom</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+  <!-- App Header -->
+  <header class="app-header">
+    <h1>🟠 Video Lectures</h1>
+  </header>
+
+  <!-- Video Lectures Section -->
+  <section class="video-lectures-container">
+    <!-- Lecture Card 1 -->
+    <div class="video-card">
+      <h3>Introduction to AI</h3>
+      <video controls width="100%">
+        <source src="../static/video/ai_intro_360p.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="video-options">
+        <label for="quality1">Quality:</label>
+        <select id="quality1">
+          <option value="144">144p</option>
+          <option value="360" selected>360p</option>
+          <option value="720">720p</option>
+        </select>
+        <button class="btn-secondary">Download</button>
+      </div>
+    </div>
+
+    <!-- Lecture Card 2 -->
+    <div class="video-card">
+      <h3>Renewable Energy Basics</h3>
+      <video controls width="100%">
+        <source src="../static/video/renewable_360p.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="video-options">
+        <label for="quality2">Quality:</label>
+        <select id="quality2">
+          <option value="144">144p</option>
+          <option value="360" selected>360p</option>
+          <option value="720">720p</option>
+        </select>
+        <button class="btn-secondary">Download</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="student.html">🏠 Dashboard</a>
+    <a href="live-class.html">🎧 Live Class</a>
+    <a href="video-lectures.html" class="active">🎬 Videos</a>
+    <a href="resources.html">📁 Resources</a>
+  </nav>
+</body>
+</html>

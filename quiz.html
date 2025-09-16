@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizzes - Virtual Classroom</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+  <!-- App Header -->
+  <header class="app-header">
+    <h1>📝 Quizzes</h1>
+  </header>
+
+  <!-- Quiz Section -->
+  <section class="quiz-container">
+    <!-- Quiz Card 1 -->
+    <div class="quiz-card">
+      <h3>Question 1</h3>
+      <p>Which of the following is an AI programming language?</p>
+      <form>
+        <label><input type="radio" name="q1" value="python"> Python</label>
+        <label><input type="radio" name="q1" value="html"> HTML</label>
+        <label><input type="radio" name="q1" value="css"> CSS</label>
+        <label><input type="radio" name="q1" value="excel"> Excel</label>
+        <button type="button" class="btn-primary full-btn" onclick="checkAnswer('q1','python')">Submit</button>
+        <p class="feedback" id="q1-feedback"></p>
+      </form>
+    </div>
+
+    <!-- Quiz Card 2 -->
+    <div class="quiz-card">
+      <h3>Question 2</h3>
+      <p>What is the full form of VLSI?</p>
+      <form>
+        <label><input type="radio" name="q2" value="very large scale integration"> Very Large Scale Integration</label>
+        <label><input type="radio" name="q2" value="virtual large scale internet"> Virtual Large Scale Internet</label>
+        <label><input type="radio" name="q2" value="very little scale integration"> Very Little Scale Integration</label>
+        <button type="button" class="btn-primary full-btn" onclick="checkAnswer('q2','very large scale integration')">Submit</button>
+        <p class="feedback" id="q2-feedback"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="student.html">🏠 Dashboard</a>
+    <a href="live-class.html">🎧 Live Class</a>
+    <a href="video-lectures.html">🎬 Videos</a>
+    <a href="resources.html">📁 Resources</a>
+  </nav>
+
+  <!-- JS -->
+  <script>
+    function checkAnswer(qName, correctValue) {
+      const radios = document.getElementsByName(qName);
+      let feedback = document.getElementById(qName + '-feedback');
+      let selected = Array.from(radios).find(r => r.checked);
+      if(!selected) {
+        feedback.textContent = "Please select an answer!";
+        feedback.style.color = "red";
+        return;
+      }
+      if(selected.value === correctValue) {
+        feedback.textContent = "✅ Correct!";
+        feedback.style.color = "green";
+      } else {
+        feedback.textContent = "❌ Wrong! Try again.";
+        feedback.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>

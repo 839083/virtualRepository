@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Classroom - Profile</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reuse the same CSS from dashboard */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+        --primary: #3498db;
+        --primary-dark: #2980b9;
+        --primary-light: #5dade2;
+        --secondary: #2ecc71;
+        --secondary-dark: #27ae60;
+        --accent: #f39c12;
+        --accent-light: #f1c40f;
+        --text-dark: #2c3e50;
+        --text-light: #ecf0f1;
+        --bg-light: #f5f7fa;
+        --card-bg: #ffffff;
+        --success: #2ecc71;
+        --warning: #f39c12;
+        --error: #e74c3c;
+        --gray-100: #f8f9fa;
+        --gray-200: #e9ecef;
+        --gray-300: #dee2e6;
+        --gray-400: #ced4da;
+        --gray-500: #adb5bd;
+        --gray-600: #6c757d;
+        --gray-700: #495057;
+        --gray-800: #343a40;
+        --gray-900: #212529;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+        --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+        --border-radius: 16px;
+        --border-radius-sm: 12px;
+        --transition: all 0.3s ease;
+    }
+
+    html, body {
+        height: 100%;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        color: var(--text-dark);
+        font-size: 16px;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 80px; /* Space for bottom nav */
+    }
+
+    /* Header Styles */
+    .app-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        text-align: center;
+        padding: 1.2rem 1rem;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+        box-shadow: var(--shadow-md);
+        flex-shrink: 0;
+    }
+
+    .app-header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        position: relative;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .app-icon {
+        font-size: 2.2rem;
+        background: var(--text-light);
+        padding: 0.5rem;
+        border-radius: 50%;
+        box-shadow: var(--shadow-md);
+        color: var(--primary);
+    }
+
+    .app-title {
+        font-size: 1.8rem;
+        font-weight: 800;
+        background: linear-gradient(90deg, var(--accent-light) 0%, var(--accent) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-light);
+        font-weight: 500;
+    }
+
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--text-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-size: 1.2rem;
+    }
+
+    .tagline {
+        font-size: 0.9rem;
+        color: var(--text-light);
+        margin-top: 0.3rem;
+        font-weight: 300;
+        opacity: 0.9;
+        text-align: center;
+        width: 100%;
+    }
+
+    /* Main Content */
+    .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 1.5rem 1rem;
+        gap: 1.5rem;
+    }
+
+    /* Profile Header */
+    .profile-header {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        padding: 2rem 1.5rem;
+        box-shadow: var(--shadow-md);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .profile-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--secondary), var(--accent));
+    }
+
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2.5rem;
+        box-shadow: var(--shadow-md);
+        position: relative;
+    }
+
+    .profile-avatar img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .change-avatar {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background: var(--secondary);
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        cursor: pointer;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .profile-name {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        margin-bottom: 0.3rem;
+    }
+
+    .profile-role {
+        color: var(--gray-600);
+        margin-bottom: 1rem;
+        font-weight: 500;
+        background: var(--gray-100);
+        padding: 0.3rem 1rem;
+        border-radius: 20px;
+    }
+
+    .profile-stats {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-top: 1rem;
+        width: 100%;
+    }
+
+    .stat-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .stat-value {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: var(--gray-600);
+    }
+
+    /* Profile Information */
+    .profile-info {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-md);
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+        color: var(--primary-dark);
+        font-weight: 700;
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding-left: 0.5rem;
+    }
+
+    .section-title i {
+        color: var(--accent);
+        font-size: 1.6rem;
+    }
+
+    .info-item {
+        display: flex;
+        margin-bottom: 1.2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--gray-200);
+    }
+
+    .info-item:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .info-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--primary-light);
+        color: white;
+        margin-right: 1rem;
+        flex-shrink: 0;
+    }
+
+    .info-content {
+        flex: 1;
+    }
+
+    .info-label {
+        font-size: 0.8rem;
+        color: var(--gray-600);
+        margin-bottom: 0.3rem;
+    }
+
+    .info-value {
+        font-size: 1rem;
+        color: var(--text-dark);
+        font-weight: 500;
+    }
+
+    /* Profile Form */
+    .profile-form {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-md);
+    }
+
+    .form-group {
+        margin-bottom: 1.2rem;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: var(--text-dark);
+    }
+
+    .form-input, .form-textarea, .form-select {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 1px solid var(--gray-300);
+        border-radius: var(--border-radius-sm);
+        font-size: 1rem;
+        transition: var(--transition);
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+
+    .form-textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .submit-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.8rem 1.8rem;
+        background: var(--secondary);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: 0 4px 12px rgba(46, 204, 113, 0.35);
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(46, 204, 113, 0.5);
+        background: var(--secondary-dark);
+    }
+
+    .cancel-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.8rem 1.8rem;
+        background: var(--gray-300);
+        color: var(--gray-700);
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        margin-right: 1rem;
+    }
+
+    .cancel-btn:hover {
+        background: var(--gray-400);
+    }
+
+    /* Academic Info */
+    .academic-info {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-md);
+    }
+
+    .academic-item {
+        margin-bottom: 1.5rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--gray-200);
+    }
+
+    .academic-item:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .academic-title {
+        font-weight: 600;
+        color: var(--primary-dark);
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .academic-title i {
+        color: var(--accent);
+    }
+
+    .academic-details {
+        color: var(--gray-700);
+        line-height: 1.6;
+        margin-bottom: 0.5rem;
+    }
+
+    .academic-date {
+        font-size: 0.85rem;
+        color: var(--gray-600);
+        font-style: italic;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-around;
+        padding: 0.9rem 0;
+        background: var(--card-bg);
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        z-index: 100;
+    }
+
+    .nav-item {
+        text-decoration: none;
+        color: var(--gray-600);
+        font-size: 0.75rem;
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.4rem 0.8rem;
+        border-radius: var(--border-radius-sm);
+    }
+
+    .nav-item i {
+        font-size: 1.4rem;
+    }
+
+    .nav-item.active {
+        color: var(--primary);
+        background-color: rgba(52, 152, 219, 0.1);
+    }
+
+    .nav-item.active i {
+        color: var(--primary);
+    }
+
+    .nav-item:hover {
+        transform: translateY(-3px);
+        color: var(--primary);
+    }
+
+    /* Responsive Design */
+    @media (min-width: 480px) {
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .main-content {
+            padding: 2rem 1.5rem;
+        }
+        
+        .profile-name {
+            font-size: 1.8rem;
+        }
+        
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .profile-info {
+            grid-column: 1;
+        }
+        
+        .profile-form {
+            grid-column: 2;
+        }
+        
+        .academic-info {
+            grid-column: 1 / span 2;
+        }
+    }
+
+    /* Animation for subtle effects */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-header, .profile-info, .profile-form, .academic-info {
+        animation: fadeIn 0.5s ease-out;
+    }
+
+    /* Ripple effect for buttons */
+    .ripple {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .ripple:after {
+        content: "";
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+        background-repeat: no-repeat;
+        background-position: 50%;
+        transform: scale(10, 10);
+        opacity: 0;
+        transition: transform .5s, opacity 1s;
+    }
+
+    .ripple:active:after {
+        transform: scale(0, 0);
+        opacity: .3;
+        transition: 0s;
+    }
+
+    /* Toggle switch for settings */
+    .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+        margin-left: auto;
+    }
+
+    .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--gray-300);
+        transition: .4s;
+        border-radius: 34px;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+    }
+
+    input:checked + .slider {
+        background-color: var(--secondary);
+    }
+
+    input:checked + .slider:before {
+        transform: translateX(26px);
+    }
+
+    .settings-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--gray-200);
+    }
+
+    .settings-item:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .settings-label {
+        font-weight: 500;
+        color: var(--text-dark);
+    }
+
+    .settings-desc {
+        font-size: 0.8rem;
+        color: var(--gray-600);
+        margin-top: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="app-header-content">
+      <div class="header-left">
+        <i class="fas fa-graduation-cap app-icon"></i>
+        <h1 class="app-title">VirtualClassroom</h1>
+      </div>
+      <div class="user-profile">
+        <div class="user-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <span>Rahul Sharma</span>
+      </div>
+    </div>
+    <p class="tagline">Your Profile & Settings</p>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Profile Header -->
+    <section class="profile-header">
+      <div class="profile-avatar">
+        <i class="fas fa-user"></i>
+        <div class="change-avatar">
+          <i class="fas fa-camera"></i>
+        </div>
+      </div>
+      <h2 class="profile-name">Rahul Sharma</h2>
+      <div class="profile-role">Student</div>
+      
+      <div class="profile-stats">
+        <div class="stat-item">
+          <div class="stat-value">12</div>
+          <div class="stat-label">Courses</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">85%</div>
+          <div class="stat-label">Progress</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">42</div>
+          <div class="stat-label">Completed</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="profile-container">
+      <!-- Profile Information -->
+      <section class="profile-info">
+        <h3 class="section-title"><i class="fas fa-user-circle"></i> Personal Information</h3>
+        
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="info-content">
+            <div class="info-label">Full Name</div>
+            <div class="info-value">Rahul Sharma</div>
+          </div>
+        </div>
+        
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="info-content">
+            <div class="info-label">Email Address</div>
+            <div class="info-value">rahul.sharma@example.com</div>
+          </div>
+        </div>
+        
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <div class="info-content">
+            <div class="info-label">Phone Number</div>
+            <div class="info-value">+91 98765 43210</div>
+          </div>
+        </div>
+        
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div class="info-content">
+            <div class="info-label">Location</div>
+            <div class="info-value">Bangalore, India</div>
+          </div>
+        </div>
+        
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="fas fa-calendar"></i>
+          </div>
+          <div class="info-content">
+            <div class="info-label">Member Since</div>
+            <div class="info-value">January 15, 2023</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile Form -->
+      <section class="profile-form">
+        <h3 class="section-title"><i class="fas fa-edit"></i> Edit Profile</h3>
+        
+        <form id="profileForm">
+          <div class="form-group">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input type="text" id="fullName" class="form-input" value="Rahul Sharma">
+          </div>
+          
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" class="form-input" value="rahul.sharma@example.com">
+          </div>
+          
+          <div class="form-group">
+            <label for="phone" class="form-label">Phone Number</label>
+            <input type="tel" id="phone" class="form-input" value="+91 98765 43210">
+          </div>
+          
+          <div class="form-group">
+            <label for="location" class="form-label">Location</label>
+            <input type="text" id="location" class="form-input" value="Bangalore, India">
+          </div>
+          
+          <div class="form-group">
+            <label for="bio" class="form-label">Bio</label>
+            <textarea id="bio" class="form-textarea" placeholder="Tell us about yourself...">Computer Science student passionate about web development and AI technologies.</textarea>
+          </div>
+          
+          <button type="button" class="cancel-btn">
+            Cancel
+          </button>
+          <button type="submit" class="submit-btn ripple">
+            <i class="fas fa-save"></i> Save Changes
+          </button>
+        </form>
+      </section>
+
+      <!-- Academic Information -->
+      <section class="academic-info">
+        <h3 class="section-title"><i class="fas fa-graduation-cap"></i> Academic Information</h3>
+        
+        <div class="academic-item">
+          <div class="academic-title">
+            <i class="fas fa-book"></i> Current Program
+          </div>
+          <div class="academic-details">Bachelor of Technology in Computer Science</div>
+          <div class="academic-date">Expected Graduation: May 2024</div>
+        </div>
+        
+        <div class="academic-item">
+          <div class="academic-title">
+            <i class="fas fa-university"></i> Institution
+          </div>
+          <div class="academic-details">Indian Institute of Technology, Bangalore</div>
+          <div class="academic-date">Enrolled: August 2020</div>
+        </div>
+        
+        <div class="academic-item">
+          <div class="academic-title">
+            <i class="fas fa-star"></i> Academic Performance
+          </div>
+          <div class="academic-details">CGPA: 8.7/10</div>
+          <div class="academic-date">Last updated: December 2022</div>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section class="academic-info">
+        <h3 class="section-title"><i class="fas fa-cog"></i> Account Settings</h3>
+        
+        <div class="settings-item">
+          <div>
+            <div class="settings-label">Email Notifications</div>
+            <div class="settings-desc">Receive emails about courses and updates</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        
+        <div class="settings-item">
+          <div>
+            <div class="settings-label">Push Notifications</div>
+            <div class="settings-desc">Get notified about live classes and deadlines</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        
+        <div class="settings-item">
+          <div>
+            <div class="settings-label">Dark Mode</div>
+            <div class="settings-desc">Switch to dark theme</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+          </label>
+        </div>
+        
+        <div class="settings-item">
+          <div>
+            <div class="settings-label">Auto-update Content</div>
+            <div class="settings-desc">Automatically download new course materials</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="student-dashboard.html" class="nav-item">
+      <i class="fas fa-home"></i>
+      <span>Dashboard</span>
+    </a>
+    <a href="courses.html" class="nav-item">
+      <i class="fas fa-book"></i>
+      <span>Courses</span>
+    </a>
+    <a href="live-class.html" class="nav-item">
+      <i class="fas fa-chalkboard-teacher"></i>
+      <span>Live Classes</span>
+    </a>
+     <a href="downloads.html" class="nav-item">
+      <i class="fas fa-download"></i>
+      <span>Downloads</span>
+    </a>
+    <a href="profile.html" class="nav-item active">
+      <i class="fas fa-user"></i>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script>
+    // Simple ripple effect implementation
+    document.querySelectorAll('.ripple').forEach(button => {
+        button.addEventListener('click', function(e) {
+            let x = e.clientX - e.target.getBoundingClientRect().left;
+            let y = e.clientY - e.target.getBoundingClientRect().top;
+            
+            let ripples = document.createElement('span');
+            ripples.style.left = x + 'px';
+            ripples.style.top = y + 'px';
+            this.appendChild(ripples);
+            
+            setTimeout(() => {
+                ripples.remove();
+            }, 600);
+        });
+    });
+
+    // Form submission handling
+    document.getElementById('profileForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form values
+        const fullName = document.getElementById('fullName').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const location = document.getElementById('location').value;
+        const bio = document.getElementById('bio').value;
+        
+        // In a real application, you would send this data to a server
+        console.log('Profile updated:', { fullName, email, phone, location, bio });
+        
+        // Show success message
+        alert('Profile updated successfully!');
+    });
+
+    // Change avatar functionality
+    document.querySelector('.change-avatar').addEventListener('click', function() {
+        alert('Avatar change functionality would open a file selector in a real application');
+    });
+  </script>
+</body>
+</html>
